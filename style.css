@@ -1,0 +1,364 @@
+@import url('https://fonts.cdnfonts.com/css/nexa-heavy');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #ffe84c, #ffa063);
+    margin: 0;
+    padding: 40px 20px;
+    color: #000000;
+    min-height: 100vh;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    font-size: 22px;
+    line-height: 1.6;
+}
+
+.container {
+    min-height: 420px;
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+#welcome-screen {
+    background-color: transparent;
+}
+
+.left {
+    width: 60%;
+    min-height: 420px;
+    background-color: white;
+    border-top-left-radius: 25px;
+    border-bottom-left-radius: 25px;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+    background: linear-gradient(to top, #ffe84c, #ffa063);
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    height: 100%;
+    min-height: 420px;
+}
+
+.header-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 30px;
+}
+
+.header-group h1 {
+    margin: 0;
+    line-height: 1.1;
+    position: relative;
+}
+
+.header-group h1:first-child {
+    margin-bottom: 15px;
+}
+
+.header-group h1:last-child {
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+}
+
+.flexDisplay {
+    display: flex;
+    align-items: center;
+}
+
+h1, h2 {
+    font-family: 'Nexa Heavy', sans-serif;
+    color: #000000 !important;
+    font-weight: 900;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2), 
+                 0 2px 10px rgba(0,0,0,0.1);
+    transform: translateY(-3px);
+}
+
+h1 {
+    font-size: 3.8rem;
+    text-align: left;
+}
+
+h2 {
+    font-size: 2.8rem;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.btn {
+    background-color: #1A3FE8;
+    color: white;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.4rem;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    font-weight: 700 !important;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn:hover {
+    background-color: #0d2ec7;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+#start-btn {
+    width: 280px;
+    padding: 20px 35px;
+}
+
+.material-symbols-outlined {
+    font-weight: 700 !important;
+    font-size: 1.6rem !important;
+}
+
+.prev-btn {
+    background-color: #6c757d;
+    margin-right: 20px;
+}
+
+.prev-btn:hover {
+    background-color: #5a6268;
+}
+
+.symptom-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.symptom-group label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 16px;
+    border-radius: 15px;
+    font-size: 1.5rem;
+    transition: all 0.2s ease;
+    background-color: #f8f9fa;
+}
+
+.symptom-group label:hover {
+    background-color: #e9ecef;
+    transform: translateY(-3px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.symptom-group input[type="checkbox"] {
+    margin-right: 18px;
+    width: 24px;
+    height: 24px;
+    accent-color: #1A3FE8;
+}
+
+.progress-container {
+    width: 92%;
+    margin: 0 auto 35px;
+    background-color: #ecf0f1;
+    border-radius: 12px;
+    height: 14px;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #1A3FE8, #4d7cff);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.survey-step {
+    display: none;
+    text-align: center;
+    padding: 25px 30px;
+}
+
+.survey-step.active {
+    display: block;
+}
+
+.additional-info {
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 28px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #ced4da;
+    font-size: 1.3rem;
+    background-color: #f8f9fa;
+}
+
+#results-container {
+    margin: 35px 0;
+}
+
+.condition-card {
+    background-color: #f8f9fa;
+    border-left: 6px solid #1A3FE8;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 0 18px 18px 0;
+    transition: transform 0.3s ease;
+}
+
+.condition-card:hover {
+    transform: translateX(5px);
+}
+
+.condition-name {
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #2c3e50;
+    font-size: 1.7rem;
+}
+
+.condition-probability {
+    color: #6c757d;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.condition-advice {
+    margin-top: 18px;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #495057;
+}
+
+.emergency-alert {
+    background-color: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 0 8px 8px 0;
+    display: none;
+}
+
+.emergency-alert p {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #856404;
+    margin: 0;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.disclaimer {
+    font-size: 1.3rem;
+    opacity: 0.85;
+    margin-top: 35px;
+    line-height: 1.6;
+    color: #6c757d;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+        font-size: 18px;
+    }
+    
+    .container {
+        border-radius: 18px;
+    }
+    
+    .left, .right {
+        width: 100%;
+        border-radius: 18px;
+        min-height: auto;
+        padding: 30px 20px;
+    }
+    
+    .flexDisplay {
+        flex-direction: column;
+    }
+    
+    .header-group {
+        margin-left: 0;
+        align-items: center;
+        text-align: center;
+        margin-top: 20px;
+    }
+    
+    h1 {
+        font-size: 2.8rem;
+        text-align: center;
+    }
+    
+    h2 {
+        font-size: 2.2rem;
+    }
+    
+    .symptom-group {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    
+    .btn {
+        padding: 14px 28px;
+        font-size: 1.2rem;
+    }
+    
+    #start-btn {
+        width: 100%;
+        margin-top: 30px;
+    }
+    
+    .condition-card {
+        padding: 18px;
+    }
+}

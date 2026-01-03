@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Symptom Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+</head>
+<body>
+    <div id="container" class="container">
+        <div id="welcome-screen" class="screen active">
+            <div class="flexDisplay">
+                <div class="left">
+                    <div class="flexDisplay">
+                        <img src="./pic/logo-removebg-preview.png" width="100px" alt="">
+                        <div class="header-group">
+                            <h1>COMMON</h1>
+                            <h1>SYMPTOM CHECKER</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="right">
+                    <button id="start-btn" class="btn flexDisplay">Start Diagnosis<span class="material-symbols-outlined">arrow_right_alt</span></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="symptom-survey" class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <!-- Step 1: General Symptoms -->
+            <div class="survey-step active" id="step1">
+                <h2>General Symptoms</h2>
+                <div class="symptom-group">
+                    <label><input type="checkbox" data-weight="3" data-condition="fever"> Fever</label>
+                    <label><input type="checkbox" data-weight="3" data-condition="fatigue"> Fatigue</label>
+                    <label><input type="checkbox" data-weight="3" data-condition="headache"> Headache</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="chills"> Chills</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="body_aches"> Body Aches</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="weight_loss"> Weight Loss</label>
+                    <label><input type="checkbox" data-weight="1" data-condition="night_sweats"> Night Sweats</label>
+                    <label><input type="checkbox" data-weight="1" data-condition="swollen_nodes"> Swollen Nodes</label>
+                </div>
+                <div class="button-group">
+                    <button class="btn next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Respiratory Symptoms -->
+            <div class="survey-step" id="step2">
+                <h2>Respiratory Symptoms</h2>
+                <div class="symptom-group">
+                    <label><input type="checkbox" data-weight="3" data-condition="cough"> Cough</label>
+                    <label><input type="checkbox" data-weight="3" data-condition="shortness_breath"> Shortness of Breath</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="sore_throat"> Sore Throat</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="chest_pain"> Chest Pain</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="wheezing"> Wheezing</label>
+                    <label><input type="checkbox" data-weight="1" data-condition="runny_nose"> Runny Nose</label>
+                    <label><input type="checkbox" data-weight="1" data-condition="sneezing"> Sneezing</label>
+                    <label><input type="checkbox" data-weight="1" data-condition="nasal_congestion"> Nasal Congestion</label>
+                </div>
+                <div class="button-group">
+                    <button class="btn prev-btn">Back</button>
+                    <button class="btn next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Digestive Symptoms -->
+            <div class="survey-step" id="step3">
+                <h2>Digestive Symptoms</h2>
+                <div class="symptom-group">
+                    <label><input type="checkbox" data-weight="3" data-condition="nausea"> Nausea</label>
+                    <label><input type="checkbox" data-weight="3" data-condition="vomiting"> Vomiting</label>
+                    <label><input type="checkbox" data-weight="3" data-condition="diarrhea"> Diarrhea</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="abdominal_pain"> Abdominal Pain</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="heartburn"> Heartburn</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="bloating"> Bloating</label>
+                    <label><input type="checkbox" data-weight="1" data-condition="constipation"> Constipation</label>
+                    <label><input type="checkbox" data-weight="1" data-condition="loss_appetite"> Loss of Appetite</label>
+                </div>
+                <div class="button-group">
+                    <button class="btn prev-btn">Back</button>
+                    <button class="btn next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Neurological/Skin Symptoms -->
+            <div class="survey-step" id="step4">
+                <h2>Neurological & Skin</h2>
+                <div class="symptom-group">
+                    <label><input type="checkbox" data-weight="3" data-condition="dizziness"> Dizziness</label>
+                    <label><input type="checkbox" data-weight="3" data-condition="confusion"> Confusion</label>
+                    <label><input type="checkbox" data-weight="3" data-condition="rash"> Rash</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="itching"> Itching</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="light_sensitivity"> Light Sensitivity</label>
+                    <label><input type="checkbox" data-weight="2" data-condition="seizures"> Seizures</label>
+                    <label><input type="checkbox" data-weight="1" data-condition="numbness"> Numbness</label>
+                    <label><input type="checkbox" data-weight="1" data-condition="skin_lesions"> Skin Lesions</label>
+                </div>
+                <div class="button-group">
+                    <button class="btn prev-btn">Back</button>
+                    <button class="btn next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Additional Information -->
+            <div class="survey-step" id="step5">
+                <h2>Additional Information</h2>
+                <div class="additional-info">
+                    <div class="form-group">
+                        <label>How long have you had these symptoms?</label>
+                        <select id="symptom-duration">
+                            <option value="1">Less than 24 hours</option>
+                            <option value="2">1-3 days</option>
+                            <option value="3">3-7 days</option>
+                            <option value="4">More than 1 week</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Have you traveled recently?</label>
+                        <select id="travel-history">
+                            <option value="0">No</option>
+                            <option value="1">Yes (Domestic)</option>
+                            <option value="2">Yes (International)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Any pre-existing conditions?</label>
+                        <select id="medical-history">
+                            <option value="0">None</option>
+                            <option value="1">Diabetes</option>
+                            <option value="2">Heart Disease</option>
+                            <option value="3">Immune Disorder</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn prev-btn">Back</button>
+                    <button class="btn" id="submit-btn" type="button">Get Results</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-screen" class="screen">
+            <h2>Possible Conditions</h2>
+            <div id="results-container"></div>
+            <div class="emergency-alert" id="emergency-alert"></div>
+            <div class="button-group">
+                <button class="btn" id="restart-btn">Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
